@@ -35,6 +35,7 @@ codyssey1/
 ├── app/
 │   └── index.html       # 커스텀 웹서버 콘텐츠
 ├── Dockerfile            # nginx 기반 커스텀 이미지
+├── nginx.conf            # nginx 설정 (charset utf-8)
 └── README.md             # 기술 문서 (이 파일)
 ```
 
@@ -498,22 +499,23 @@ CMD ["nginx", "-g", "daemon off;"]
 
 ```bash
 $ docker build -t my-nginx:1.0 .
-[+] Building 1.8s (7/7) FINISHED                                                      docker:orbstack
- => [internal] load build definition from Dockerfile                                             0.0s
- => => transferring dockerfile: 1.04kB                                                           0.0s
- => [internal] load metadata for docker.io/library/nginx:alpine                                  1.6s
- => [internal] load .dockerignore                                                                0.0s
- => => transferring context: 2B                                                                  0.0s
- => [internal] load build context                                                                0.0s
- => => transferring context: 59B                                                                 0.0s
- => [1/2] FROM docker.io/library/nginx:alpine@sha256:e7257f1ef28ba17cf7c248cb8ccf6f0c6e0228ab9c  0.0s
- => CACHED [2/2] COPY app/index.html /usr/share/nginx/html/index.html                            0.0s
- => exporting to image                                                                           0.0s
- => => exporting layers                                                                          0.0s
- => => writing image sha256:6caa9c1407eb8abdb86151f120b5e031713438a0609161eab6e607b61b207636     0.0s
- => => naming to docker.io/library/my-nginx:1.0                                                  0.0s
+[+] Building 0.3s (8/8) FINISHED                                                                                               docker:orbstack
+ => [internal] load build definition from Dockerfile                                                                                      0.0s
+ => => transferring dockerfile: 1.06kB                                                                                                    0.0s
+ => [internal] load metadata for docker.io/library/nginx:alpine                                                                           0.0s
+ => [internal] load .dockerignore                                                                                                         0.0s
+ => => transferring context: 2B                                                                                                           0.0s
+ => CACHED [1/3] FROM docker.io/library/nginx:alpine                                                                                      0.0s
+ => [internal] load build context                                                                                                         0.0s
+ => => transferring context: 89B                                                                                                          0.0s
+ => [2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf                                                                                  0.1s
+ => [3/3] COPY app/index.html /usr/share/nginx/html/index.html                                                                            0.1s
+ => exporting to image                                                                                                                    0.0s
+ => => exporting layers                                                                                                                   0.0s
+ => => writing image sha256:1379b542b17955a5d8b3b5672777cc29c211724a6ce34b5dfe4bdbe6ef3ef4c5                                              0.0s
+ => => naming to docker.io/library/my-nginx:1.0                                                                                           0.0s
 
-View build details: docker-desktop://dashboard/build/orbstack/orbstack/lg3ghf52m796hqocf69vone8x
+View build details: docker-desktop://dashboard/build/orbstack/orbstack/k1nstu00bl32s5jkdy4ay9k2r
 
 $ docker images
 REPOSITORY   TAG       IMAGE ID       CREATED       SIZE
@@ -685,18 +687,18 @@ c181085 (HEAD -> main, origin/main) feat : 1주차 과제
 
 ## 13. 트러블슈팅
 
-### 트러블슈팅 1: OrbStack 미설치로 docker 명령어 연결 실패
+### 트러블슈팅 1: OrbStack 미실행으로 docker 명령어 연결 실패
 
-**문제:** 처음에 Docker Desktop 없이 `docker` 명령어를 실행하자 연결 오류가 발생했다.
+**문제:** OrbStack이 설치되어 있었지만 앱을 실행하지 않은 상태에서 `docker` 명령어를 실행하자 연결 오류가 발생했다.
 ```
 Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
 ```
 
-**원인 가설:** Docker 엔진(데몬)이 실행되지 않은 상태에서 CLI 명령을 보냈기 때문이다.
+**원인 가설:** OrbStack은 Docker Desktop과 달리 앱을 실행해야 내부 Docker 데몬이 구동된다. 앱이 꺼진 상태에서는 데몬이 없어 CLI 명령이 연결되지 않는다.
 
-**확인:** `docker info` 실행 시 동일한 오류 발생. OrbStack 앱이 실행 중이 아님을 확인.
+**확인:** `docker info` 실행 시 동일한 오류 발생. macOS 메뉴바에서 OrbStack이 실행 중이 아님을 확인.
 
-**해결:** OrbStack 앱을 실행하자 내부적으로 Docker 데몬이 구동되었고, 이후 `docker info`에서 `Context: orbstack`이 표시되며 정상 응답했다.
+**해결:** OrbStack 앱을 실행하자 Docker 데몬이 구동되었고, `docker info`에서 `Context: orbstack`, `Server Version: 28.5.2`가 정상 출력되었다.
 
 ### 트러블슈팅 2: docker build 시 COPY 경로 오류
 
