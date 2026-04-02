@@ -255,8 +255,6 @@ Server:
 
 **확인 결과:** OrbStack을 통해 Docker 엔진이 정상 구동 중이다. Context가 `orbstack`으로 설정되어 있고 Server가 응답한다.
 
----
-
 ## 7. Docker 기본 운영 명령
 
 ### 이미지 다운로드 및 목록 확인
