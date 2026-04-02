@@ -687,18 +687,22 @@ c181085 (HEAD -> main, origin/main) feat : 1주차 과제
 
 ## 13. 트러블슈팅
 
-### 트러블슈팅 1: OrbStack 미실행으로 docker 명령어 연결 실패
+### 트러블슈팅 1: zsh에서 `!` 문자로 인한 echo 오류
 
-**문제:** OrbStack이 설치되어 있었지만 앱을 실행하지 않은 상태에서 `docker` 명령어를 실행하자 연결 오류가 발생했다.
+**문제:** 바인드 마운트 테스트용 HTML 파일을 생성하려고 `echo`를 실행했더니 오류가 발생했다.
+```bash
+$ echo "<h1>Bind Mount Test - Changed!</h1>" > app/test.html
+zsh: event not found: </h1>
 ```
-Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+
+**원인 가설:** zsh에서 `!`는 히스토리 확장 문자로 해석된다. 쌍따옴표(`"`) 안에서는 `!`가 특수 문자로 처리되어 이전 명령 히스토리를 참조하려다 오류가 발생한다.
+
+**확인:** 쌍따옴표로 감쌌을 때 동일한 오류가 반복됨을 확인. `!`가 포함된 문자열에서만 발생하는 문제임을 특정.
+
+**해결:** 쌍따옴표 대신 작은따옴표(`'`)로 감싸자 정상 동작했다. 작은따옴표 안에서는 모든 문자가 그대로 해석된다.
+```bash
+$ echo '<h1>Bind Mount Test - Changed!</h1>' > app/test.html
 ```
-
-**원인 가설:** OrbStack은 Docker Desktop과 달리 앱을 실행해야 내부 Docker 데몬이 구동된다. 앱이 꺼진 상태에서는 데몬이 없어 CLI 명령이 연결되지 않는다.
-
-**확인:** `docker info` 실행 시 동일한 오류 발생. macOS 메뉴바에서 OrbStack이 실행 중이 아님을 확인.
-
-**해결:** OrbStack 앱을 실행하자 Docker 데몬이 구동되었고, `docker info`에서 `Context: orbstack`, `Server Version: 28.5.2`가 정상 출력되었다.
 
 ### 트러블슈팅 2: docker build 시 COPY 경로 오류
 
