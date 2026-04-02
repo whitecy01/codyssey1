@@ -670,8 +670,9 @@ origin  https://github.com/whitecy01/codyssey1.git (fetch)
 origin  https://github.com/whitecy01/codyssey1.git (push)
 
 $ git log --oneline
-<hash>  (HEAD -> main) ...
+c181085 (HEAD -> main, origin/main) feat : 1주차 과제
 ```
+![github 화면](docs/github.png)
 
 ### Git과 GitHub 역할 차이
 
@@ -681,8 +682,6 @@ $ git log --oneline
 | 위치 | 내 컴퓨터 (로컬) | 인터넷 서버 (원격) |
 | 주요 역할 | 변경 이력 추적, 브랜치 관리 | 협업, PR, 코드 리뷰, 이슈 관리 |
 | 오프라인 | 가능 | 불가 |
-
----
 
 ## 13. 트러블슈팅
 
@@ -699,8 +698,6 @@ Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docke
 
 **해결:** OrbStack 앱을 실행하자 내부적으로 Docker 데몬이 구동되었고, 이후 `docker info`에서 `Context: orbstack`이 표시되며 정상 응답했다.
 
----
-
 ### 트러블슈팅 2: docker build 시 COPY 경로 오류
 
 **문제:** Dockerfile에서 `COPY index.html ...`로 작성했더니 빌드 오류가 발생했다.
@@ -716,7 +713,5 @@ COPY failed: file not found in build context or excluded by .dockerignore: stat 
 **확인:** 빌드 컨텍스트(`.`)기준으로 파일 경로를 확인하니 `app/index.html`이 맞는 경로였다.
 
 **해결:** Dockerfile의 COPY 경로를 `COPY app/index.html ...`로 수정하자 빌드가 성공했다.
-
----
 
 *이 문서는 개발 워크스테이션 구축 미션의 모든 수행 내용을 포함한다.*
