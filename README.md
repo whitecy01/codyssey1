@@ -703,7 +703,6 @@ Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docke
 **문제:** Dockerfile에서 `COPY index.html ...`로 작성했더니 빌드 오류가 발생했다.
 ```
 ERROR [2/2] COPY index.html /usr/share/nginx/html/index.html
-------
 failed to solve: failed to read dockerfile: ...
 COPY failed: file not found in build context or excluded by .dockerignore: stat index.html
 ```
