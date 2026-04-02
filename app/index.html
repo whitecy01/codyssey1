@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dev Workstation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      text-align: center;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #38bdf8;
+      margin-bottom: 1rem;
+    }
+    p {
+      font-size: 1.1rem;
+      color: #94a3b8;
+      margin-bottom: 0.5rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #1e3a5f;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      border-radius: 9999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.875rem;
+      margin: 0.25rem;
+    }
+    .stack {
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Dev Workstation</h1>
+    <p>Docker + OrbStack + Nginx 기반 커스텀 웹서버</p>
+    <p>컨테이너가 정상적으로 실행되고 있습니다.</p>
+    <div class="stack">
+      <span class="badge">Docker 28.5.2</span>
+      <span class="badge">OrbStack</span>
+      <span class="badge">Nginx</span>
+      <span class="badge">macOS</span>
+    </div>
+  </div>
+</body>
+</html>
